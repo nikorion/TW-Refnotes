@@ -1,6 +1,6 @@
 {
     "title": "$:/plugins/kookma/refnotes",
-    "version": "1.9.2",
+    "version": "1.9.3+nikorion",
     "stability": "STABILITY_2_STABLE",
     "name": "Refnotes",
     "description": "References, citations, footnotes and abbreviations in Tiddlywiki",

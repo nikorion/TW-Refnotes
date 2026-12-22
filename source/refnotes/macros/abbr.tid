@@ -3,6 +3,7 @@ title: $:/plugins/kookma/refnotes/macros/abbr
 type: text/vnd.tiddlywiki
 
 \define abbr(term:"", dict:"Glossary")
+\whitespace trim
 <$set name="glossaryText" tiddler=<<__term__>> field="glossary" emptyValue="">
 <span class="refnotes-abbr">
 <$list filter="[<glossaryText>!match[]]" variable="unused"><$link to=<<__term__>>><abbr title=<<glossaryText>>><$text text=<<__term__>>/></abbr></$link></$list>

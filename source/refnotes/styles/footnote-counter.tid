@@ -1,0 +1,25 @@
+tags: $:/tags/Stylesheet
+title: $:/plugins/kookma/refnotes/styles/footnote-counter
+type: text/vnd.tiddlywiki
+
+\rules only filteredtranscludeinline transcludeinline macrodef macrocallinline
+/* Automatic counter for the fnote macro. It restarts at the beginning of each tiddler.
+   The KaTeX plugin resets its own counter (katexEqnNo) on .tc-tiddler-frame, in a stylesheet
+   loaded after this one, and counter-reset does not add up: the last rule wins. The doubled
+   class makes this rule stronger, so the load order no longer matters. It resets both counters.
+   See https://github.com/kookma/TW-Refnotes/issues/37 */
+.tc-tiddler-frame.tc-tiddler-frame,
+.tc-single-tiddler-window.tc-single-tiddler-window { /* tiddler opened in a new window */
+  counter-reset: fnote-count katexEqnNo;
+}
+.refnotes-footnote {
+  counter-increment: fnote-count;
+}
+.refnotes-footnote:after {
+  content: counter(fnote-count);
+  font-size: small;
+  vertical-align: super;
+  line-height: 1.5;
+  margin-left: -0.1em;
+  color: <<colour tiddler-link-foreground>>;
+}
