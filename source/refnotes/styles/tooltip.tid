@@ -16,7 +16,7 @@ type: text/vnd.tiddlywiki
 }
 
 .refnotes-tooltip .refnotes-tooltiptext {
-	visibility: hidden;
+	display: none; /* not visibility: hidden, which still widens a table that scrolls */
 	background-color: <<colour background>>;
 	text-align: left;
 	border-radius: 2px;
@@ -40,8 +40,29 @@ type: text/vnd.tiddlywiki
 }
 
 .refnotes-tooltip:hover .refnotes-tooltiptext {
-	visibility: visible;
-	opacity: 1;
+	display: block;
+}
+
+/* A box that scrolls (a wide table, a block of code) cuts whatever is positioned inside it, unless it is
+   positioned against the window. So the tooltip is, and stays tied to its mark by an anchor: above it, or
+   below when there is no room, and towards the side that has some. A browser without anchors (Firefox before
+   147, Safari before 26) keeps the position above. */
+@supports (anchor-scope: all) and (position-area: top) {
+@media screen and (min-width: 961px) {
+.refnotes-tooltip {
+	anchor-name: --refnotes-mark;
+	anchor-scope: --refnotes-mark;
+}
+.refnotes-tooltip .refnotes-tooltiptext {
+	position: fixed;
+	position-anchor: --refnotes-mark;
+	position-area: block-start span-inline-end;
+	position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+	inset: auto;
+	margin: 0;
+	z-index: 1000;
+}
+}
 }
 
 /* for small screens */
@@ -58,9 +79,4 @@ type: text/vnd.tiddlywiki
     max-width: 100vw;
     z-index: 9999;
 }  
-
-.refnotes-tooltip:hover .refnotes-tooltiptext {
-   opacity: 1;
-}  
-  
 }
